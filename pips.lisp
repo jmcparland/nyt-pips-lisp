@@ -86,12 +86,12 @@
 
 (defun solve ()
   "Find a valid arrangement of dominoes on the board."
-  (labels ((solve-recursive (board remaining-dominoes placements)
+  (labels ((solve-recursive (board remaining-dominoes available-slots placements)
                             (if (null remaining-dominoes)
                                 (if (conforming? board)
                                     (list board placements)
                                     nil)
-                                (loop for slot in *slots*
+                                (loop for slot in available-slots
                                       for cell1 = (aref board (first slot))
                                       for cell2 = (aref board (second slot))
                                         when (and (null cell1) (null cell2))
@@ -101,10 +101,21 @@
                                                             when (can-place? orientation slot board)
                                                           do (let* ((new-board (copy-seq board))
                                                                     (new-remaining (remove domino remaining-dominoes :count 1))
+                                                                    (new-available (remove-conflicting-slots slot available-slots))
                                                                     (new-placements (cons (cons orientation slot) placements)))
                                                                (setf (aref new-board (first slot)) (first orientation)
                                                                  (aref new-board (second slot)) (second orientation))
-                                                               (let ((result (solve-recursive new-board new-remaining new-placements)))
+                                                               (let ((result (solve-recursive new-board new-remaining new-available new-placements)))
                                                                  (when result
-                                                                       (return-from solve-recursive result)))))))))))
-    (solve-recursive (make-array 16 :initial-element nil) *all-dominoes* '())))
+                                                                       (return-from solve-recursive result))))))))))
+
+           (remove-conflicting-slots (used-slot remaining-slots)
+                                     "Remove slots that share cells with USED-SLOT."
+                                     (let ((cell1 (first used-slot))
+                                           (cell2 (second used-slot)))
+                                       (remove-if (lambda (slot)
+                                                    (or (member cell1 slot)
+                                                        (member cell2 slot)))
+                                           remaining-slots))))
+
+    (solve-recursive (make-array 16 :initial-element nil) *all-dominoes* *slots* '())))
