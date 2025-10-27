@@ -83,3 +83,27 @@
     (setf (aref new-board (first slot)) (first domino)
       (aref new-board (second slot)) (second domino))
     (conforming? new-board)))
+
+(defun solve ()
+  "Find a valid arrangement of dominoes on the board."
+  (labels ((solve-recursive (board remaining-dominoes)
+                            (if (null remaining-dominoes)
+                                (if (conforming? board)
+                                    board
+                                    nil)
+                                (loop for slot in *slots*
+                                      for cell1 = (aref board (first slot))
+                                      for cell2 = (aref board (second slot))
+                                        when (and (null cell1) (null cell2))
+                                      do (loop for domino in remaining-dominoes
+                                               do (let ((orientations (list domino (list (second domino) (first domino)))))
+                                                    (loop for orientation in orientations
+                                                            when (can-place? orientation slot board)
+                                                          do (let* ((new-board (copy-seq board))
+                                                                    (new-remaining (remove domino remaining-dominoes :count 1)))
+                                                               (setf (aref new-board (first slot)) (first orientation)
+                                                                 (aref new-board (second slot)) (second orientation))
+                                                               (let ((result (solve-recursive new-board new-remaining)))
+                                                                 (when result
+                                                                       (return-from solve-recursive result)))))))))))
+    (solve-recursive (make-array 16 :initial-element nil) *all-dominoes*)))
