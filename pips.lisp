@@ -77,7 +77,7 @@
             always (apply test-fn values args))))
 
 
-(defun try-place (domino slot board)
+(defun can-place? (domino slot board)
   "Test if placing DOMINO in SLOT on BOARD conforms to constraints."
   (let ((new-board (copy-seq board)))
     (setf (aref new-board (first slot)) (first domino)
