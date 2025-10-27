@@ -86,10 +86,10 @@
 
 (defun solve ()
   "Find a valid arrangement of dominoes on the board."
-  (labels ((solve-recursive (board remaining-dominoes)
+  (labels ((solve-recursive (board remaining-dominoes placements)
                             (if (null remaining-dominoes)
                                 (if (conforming? board)
-                                    board
+                                    (list board placements)
                                     nil)
                                 (loop for slot in *slots*
                                       for cell1 = (aref board (first slot))
@@ -100,10 +100,11 @@
                                                     (loop for orientation in orientations
                                                             when (can-place? orientation slot board)
                                                           do (let* ((new-board (copy-seq board))
-                                                                    (new-remaining (remove domino remaining-dominoes :count 1)))
+                                                                    (new-remaining (remove domino remaining-dominoes :count 1))
+                                                                    (new-placements (cons (cons orientation slot) placements)))
                                                                (setf (aref new-board (first slot)) (first orientation)
                                                                  (aref new-board (second slot)) (second orientation))
-                                                               (let ((result (solve-recursive new-board new-remaining)))
+                                                               (let ((result (solve-recursive new-board new-remaining new-placements)))
                                                                  (when result
                                                                        (return-from solve-recursive result)))))))))))
-    (solve-recursive (make-array 16 :initial-element nil) *all-dominoes*)))
+    (solve-recursive (make-array 16 :initial-element nil) *all-dominoes* '())))
