@@ -1,3 +1,9 @@
+; cl-user>(solve)
+; (#(4 4 4 2 1 1 1 1 0 4 5 3 0 5 3 2)
+;  (((0 2) 12 15) ((1 3) 7 11) ((1 5) 6 10) ((4 2) 0 3) ((5 3) 13 14) ((0 4) 8 9)
+;   ((1 1) 4 5) ((4 4) 1 2)))
+
+
 ;; board geometry: a domino can be put in a slot
 (defvar *slots*
         (list '(0 1) '(1 2)
