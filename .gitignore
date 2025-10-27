@@ -1,0 +1,58 @@
+# Compiled Lisp files
+*.fasl
+*.fas
+*.lib
+*.dx64fsl
+*.dx32fsl
+*.lx64fsl
+*.lx32fsl
+*.x86f
+*.amd64f
+*.pfsl
+*.dfsl
+*.ufsl
+*.sbcl
+*.abcl
+*.ccl
+*.clisp
+*.ecl
+
+# ASDF cache
+.cache/
+*.cache/
+
+# Quicklisp
+quicklisp/
+**/quicklisp/
+
+# SLIME/Swank
+.slime-history
+*slime-repl*
+
+# Editor files
+*~
+.#*
+\#*\#
+*.bak
+*.orig
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+*.swp
+*.swo
+
+# Build artifacts
+build/
+dist/
+*.so
+*.dylib
+*.dll
+
+# Log files
+*.log
+
+# Temporary files
+tmp/
+temp/
